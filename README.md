@@ -20,4 +20,8 @@ Vercel의 Production 환경변수에 `SUPABASE_URL`과 `SUPABASE_SECRET_KEY`를 
 상담 초안은 기본 메일 앱에서 열 수 있습니다. 모든 문의의 기본 수신 주소는 `oo8317@naver.com`이며, Vercel에 `CONTACT_EMAIL`을 설정하면 해당 값이 우선 적용됩니다.
 
 간편검진은 응답에 따른 자가 점검 안내입니다. 기존 `/health/`의 자동 진단, 데이터 이관, 상담 접수 서버와 관리자 기능은 연결되어 있지 않습니다.
+## 관리자 회원관리
+
+`/admin/members`에서 회원 목록, 아이디·전화번호 검색, 회원 상세 정보를 볼 수 있습니다. 서버에서 로그인 세션과 `ADMIN_USER_IDS`를 확인하므로 관리자 UUID로 등록된 회원만 접근할 수 있습니다. 가입을 마친 관리자 회원의 `cursaman_users.id`를 Vercel Production 환경변수 `ADMIN_USER_IDS`에 저장하고 재배포하세요. 여러 명은 쉼표로 구분합니다. 비밀번호 해시는 관리 화면에서 조회하지 않습니다.
+
 
