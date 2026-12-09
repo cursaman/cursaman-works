@@ -13,7 +13,7 @@ npm run dev
 
 `sql/001_members.sql`을 Supabase SQL Editor에서 실행합니다. 이 SQL은 `cursaman_users`, `cursaman_sessions`, `cursaman_auth_attempts` 테이블과 로그인 시도 제한 함수를 만듭니다. 세 테이블은 RLS가 켜져 있고 브라우저의 `anon` 및 `authenticated` 역할 접근이 차단됩니다.
 
-Vercel의 Production 환경변수에 `SUPABASE_URL`과 `SUPABASE_SERVICE_ROLE_KEY`를 설정합니다. 서비스 역할 키는 서버에서만 사용하며 GitHub나 `NEXT_PUBLIC_` 환경변수에 넣지 않습니다. 환경변수를 추가한 뒤 배포를 다시 실행합니다.
+Vercel의 Production 환경변수에 `SUPABASE_URL`과 `SUPABASE_SECRET_KEY`를 설정합니다. 비밀 키는 서버에서만 사용하며 GitHub나 `NEXT_PUBLIC_` 환경변수에 넣지 않습니다. 환경변수를 추가한 뒤 배포를 다시 실행합니다.
 
 회원가입은 영문 소문자·숫자·밑줄로 된 아이디, 10자 이상 비밀번호, 휴대전화번호를 받습니다. 이메일 및 문자 인증은 사용하지 않습니다. 비밀번호는 scrypt로 해시하고, 서버에 보관한 세션의 임의 토큰을 HttpOnly 쿠키로 전달합니다. 로그인 세션은 14일간 유효합니다.
 
