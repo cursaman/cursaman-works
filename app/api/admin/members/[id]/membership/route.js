@@ -9,7 +9,7 @@ export async function PATCH(request, { params }) {
   if (!user) return Response.json({ error: '로그인이 필요합니다.' }, { status: 401 })
   if (!isAdmin(user)) return Response.json({ error: '접근 권한이 없습니다.' }, { status: 403 })
   const { id } = await params
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return Response.json({ error: '회원 ID가 올바르지 않습니다.' }, { status: 400 })
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return Response.json({ error: '회원 ID가 올바르지 않습니다.' }, { status: 400 })
   try {
     const raw = await request.text()
     if (raw.length > 128) return Response.json({ error: '입력값이 너무 깁니다.' }, { status: 413 })
