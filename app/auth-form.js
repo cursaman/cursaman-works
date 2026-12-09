@@ -26,7 +26,7 @@ export default function AuthForm({ mode }) {
       })
       const result = await response.json()
       if (!response.ok) throw new Error(result.error || '처리하지 못했습니다.')
-      window.location.assign('/account')
+      window.location.assign(!signup && result.redirectTo === '/admin' ? '/admin' : '/account')
     } catch (cause) {
       setError(cause.message || '다시 시도해 주세요.')
       setBusy(false)
