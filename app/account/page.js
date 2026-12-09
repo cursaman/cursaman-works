@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
-import { currentUser } from '../../lib/auth'
+import { currentUser, isAdmin } from '../../lib/auth'
 import SignOutButton from './sign-out-button'
 import styles from '../auth.module.css'
 
@@ -16,6 +16,7 @@ export default async function Account() {
     <p className={styles.intro}>회원 정보를 확인할 수 있습니다.</p>
     <p><strong>아이디</strong><br/>{user.username}</p>
     <p><strong>휴대전화번호</strong><br/>{user.phone}</p>
+    {isAdmin(user) && <p><a href="/admin/members">회원관리</a></p>}
     <SignOutButton />
   </div></main>
 }
