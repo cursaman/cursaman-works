@@ -16,7 +16,7 @@ export default async function Account() {
     <p className={styles.intro}>회원 정보를 확인할 수 있습니다.</p>
     <p><strong>아이디</strong><br/>{user.username}</p>
     <p><strong>휴대전화번호</strong><br/>{user.phone}</p>
-    {isAdmin(user) && <p><a href="/admin/members">회원관리</a></p>}
+    {isAdmin(user) && <p><a href="/admin">관리자 대시보드</a></p>}
     <SignOutButton />
   </div></main>
 }
