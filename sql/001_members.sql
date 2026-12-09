@@ -30,6 +30,8 @@ alter table public.cursaman_sessions enable row level security;
 alter table public.cursaman_auth_attempts enable row level security;
 
 revoke all on public.cursaman_users, public.cursaman_sessions, public.cursaman_auth_attempts from anon, authenticated;
+grant all on public.cursaman_users, public.cursaman_sessions, public.cursaman_auth_attempts to service_role;
+grant usage, select on sequence public.cursaman_auth_attempts_id_seq to service_role;
 
 create or replace function public.cursaman_check_auth_rate(bucket_key text, max_attempts integer, window_seconds integer)
 returns boolean
