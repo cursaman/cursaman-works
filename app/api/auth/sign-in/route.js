@@ -1,5 +1,5 @@
 import { checkRate, db } from '../../../../lib/db'
-import { requestBucket, sameOrigin, startSession, verifyPassword } from '../../../../lib/auth'
+import { isAdmin, requestBucket, sameOrigin, startSession, verifyPassword } from '../../../../lib/auth'
 
 export const runtime = 'nodejs'
 
@@ -20,7 +20,7 @@ export async function POST(request) {
       return Response.json({ error: '아이디 또는 비밀번호가 올바르지 않습니다.' }, { status: 401 })
     }
     await startSession(user.id)
-    return Response.json({ ok: true })
+    return Response.json({ ok: true, redirectTo: isAdmin(user) ? '/admin' : '/account' })
   } catch (error) {
     if (error instanceof SyntaxError) return Response.json({ error: '잘못된 입력입니다.' }, { status: 400 })
     console.error('Sign in failed', error)
