@@ -73,6 +73,6 @@ export default async function Home() {
       <section className="wrap section"><p className="label">진행 방식</p><h2>상담부터 배포까지</h2><ol className="steps">{steps.map(([title, description]) => <li key={title}><h3>{title}</h3><p>{description}</p></li>)}</ol></section>
       <Tools kind="contact" email={contactEmail}/>
     </main>
-    <footer><div className="wrap footer"><div><a className="brand" href="#top"><span>CW</span>커사맨웍스</a><p>중소기업의 홈페이지와 반복 업무를 개선하는 웹 제작 파트너</p></div><div className="footerLinks"><a href={`mailto:${contactEmail}?subject=${encodeURIComponent('일반·교육 문의')}`}>일반·교육 문의</a><a href={`mailto:${contactEmail}?subject=${encodeURIComponent('유지보수 문의')}`}>유지보수 문의</a><a href="/privacy">개인정보처리방침</a><a href="#top">맨 위로 ↑</a></div></div></footer>
+    <footer><div className="wrap footer"><div><a className="brand" href="#top"><span>CW</span>커사맨웍스</a><p>중소기업의 홈페이지와 반복 업무를 개선하는 웹 제작 파트너</p></div><div className="footerLinks"><a href="tel:01028697095">010-2869-7095</a><a href={`mailto:${contactEmail}?subject=${encodeURIComponent('일반·교육 문의')}`}>일반·교육 문의</a><a href={`mailto:${contactEmail}?subject=${encodeURIComponent('유지보수 문의')}`}>유지보수 문의</a><a href="/privacy">개인정보처리방침</a><a href="#top">맨 위로 ↑</a></div></div></footer>
   </>
 }

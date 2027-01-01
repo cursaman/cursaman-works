@@ -33,7 +33,7 @@ export default function Hero() {
       <div className="pitch">
         <p className="kicker">CURSAMAN WORKS</p>
         <h1>홈페이지 제작과<br/><em>업무 자동화</em></h1>
-        <p>고객이 문의하기 쉬운 홈페이지와<br/>담당자가 관리하기 편한 업무 시스템을 만듭니다.</p>
+        <p>고객이 문의하기 쉬운 홈페이지와 <br/>담당자가 관리하기 편한 업무 시스템을 만듭니다.</p>
         <div className="actions">
           <a className="button" href="#health">무료 간편검진 <ArrowDown size={17}/></a>
           <a className="button" href="#contact">프로젝트 문의 <ArrowUpRight size={17}/></a>
