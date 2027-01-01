@@ -151,7 +151,7 @@ footer { padding-block: 30px; border-top: 1px solid var(--line); }
 .breakdown { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 18px 6px; background: white; border-radius: 10px; margin: 12px 0 20px; font-size: 14px; }
 .breakdown i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; background: #08766d; }
 .breakdown div:last-child > div:last-child i { background: #b7c9ed; }
-.ring { position: relative; width: min(28vw,124px); aspect-ratio: 1; }
+.ring { position: relative; width: min(28vw,124px); height: min(28vw,124px); flex: none; }
 .ring strong { position: absolute; inset: 0; display: grid; place-items: center; font-size: 21px; }
 @media (max-width: 1060px) {
   #top .nav { flex-wrap: wrap; padding-block: 14px; gap: 12px; }
