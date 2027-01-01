@@ -59,7 +59,14 @@ fieldset, select, textarea, .result { border: 1px solid var(--line); border-radi
 .result .button { margin: 4px 6px 0 0; }
 .result p:last-child { margin-bottom: 0; }
 .projects article { padding: 0; overflow: hidden; }
-.project { display: block; height: 100%; }
+.project { display: flex; flex-direction: column; height: 100%; }
+.projects .project:hover { text-decoration: none; }
+.project:hover .projectLink { text-decoration: underline; }
+.project:focus-visible { outline-offset: -4px; }
+.project .projectText { display: flex; flex-direction: column; flex: 1; }
+.projectCategory { font-size: 13px; color: var(--blue); margin-bottom: 8px; }
+.projectLink { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; justify-content: space-between; }
+.projectText .projectLink svg { margin-left: auto; }
 
 
 
@@ -106,8 +113,6 @@ footer { padding-block: 30px; border-top: 1px solid var(--line); }
   html { scroll-behavior: auto; }
 }
 
-.project summary { cursor: pointer; color: var(--teal); font-weight: 700; }
-.project details p { margin: 12px 0; }
 
 
 
@@ -134,10 +139,8 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
 #services ul { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
 #services li svg { flex-shrink: 0; }
 #services article a { justify-content: space-between; padding-top: 10px; }
-.showcase { width: 100%; display: block; }
+.showcase { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--line); }
 .projectText { padding: 26px; }
-.project details { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 20px; }
-.project summary { padding: 4px 0; }
 .diagnosis { background: linear-gradient(120deg,#e5eeff,#eef3ff); }
 .tools { align-items: center; }
 .tools > div:first-child > p:not(.label) { max-width: 425px; font-size: 17px; margin-bottom: 26px; }
@@ -282,7 +285,6 @@ html { scroll-padding-top: 78px; }
 #services article a { grid-area:1/4/3; padding:12px 18px; border:1px solid #d6def3; border-radius:32px; }
 #services article a:hover { background:var(--blue); color:white; text-decoration:none; }
 #portfolio { padding-top:16px; }
-.project summary { color:var(--blue); }
 .education .primary { background:white; color:#132958; }
 .careerProjects { font-size:15px; }
 .breakdown { color:var(--ink); }
