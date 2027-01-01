@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 
+import Breakdown from './breakdown'
+
 const checks = [
   ['모바일에서 글이나 버튼이 보기 어렵습니다.', '모바일 글자 크기, 버튼과 화면 폭을 점검하세요.'],
   ['페이지가 늦게 열립니다.', '큰 이미지와 불필요한 스크립트부터 확인하세요.'],
@@ -42,11 +44,11 @@ export default function Tools({ kind, email }) {
     <div className="toolCard">
       <p className="label">홈페이지 건강검진</p><h2>무료 간편검진</h2>
       <p>현재 겪고 있는 문제를 선택하면 우선 점검할 항목을 확인할 수 있습니다.</p>
-      <form onSubmit={assess}>
+      <form onSubmit={assess} onChange={() => setReport(null)}>
         <fieldset><legend>현재 겪는 문제</legend>{checks.map(([label], index) => <label key={label} className="check"><input type="checkbox" name="issue" value={index}/> {label}</label>)}</fieldset>
         <button className="button primary">점검 항목 보기</button>
       </form>
-      <div aria-live="polite">{report && <div className="result"><strong>자가 점검 결과</strong>{report.length ? <ul>{report.map(item => <li key={item}>{item}</li>)}</ul> : <p>선택한 문제가 없습니다. 증상이 있다면 항목을 선택해 다시 확인하세요.</p>}</div>}</div>
+      <div aria-live="polite">{report && <div className="result"><strong>자가 점검 결과</strong><Breakdown first={report.length} second={checks.length - report.length}/>{report.length ? <ul>{report.map(item => <li key={item}>{item}</li>)}</ul> : <p>선택한 문제가 없습니다. 증상이 있다면 항목을 선택해 다시 확인하세요.</p>}</div>}</div>
     </div>
   </div></section>
   return <section className="contact" id="contact"><div className="wrap section tools">

@@ -12,9 +12,9 @@ const services = [
 ]
 
 const projects = [
-  { title: '기업 홈페이지 프로젝트', description: '기업 소개와 서비스 정보를 고객이 찾기 쉬운 순서로 구성했습니다.', href: 'https://cursamanworks.kr/biz/', icon: Monitor, theme: 'web' },
-  { title: '홈페이지 진단 프로젝트', description: '사이트의 상태를 항목별로 확인하고 개선 방향을 안내하는 프로젝트입니다.', href: 'https://cursamanworks.kr/health/', icon: ClipboardList, theme: 'audit' },
-  { title: '동부산CC UX/UI 제안', description: '골프장 방문 경험을 중심으로 구성한 비공식 웹사이트 리뉴얼 제안입니다.', href: 'https://cursamanworks.kr/dongbusan/', icon: Globe, theme: 'concept' },
+  { title: '기업 홈페이지 프로젝트', description: '기업 소개와 서비스 정보를 고객이 찾기 쉬운 순서로 구성했습니다.', detail: '사업 분야를 먼저 소개하고 서비스별 설명을 거쳐 문의로 이어지는 구성입니다. 모바일에서는 핵심 내용을 한 열로 배치합니다.', icon: Monitor, theme: 'web' },
+  { title: '홈페이지 진단 프로젝트', description: '사이트의 상태를 항목별로 확인하고 개선 방향을 안내하는 프로젝트입니다.', detail: '모바일 화면, 로딩 속도, 문의, 검색 노출, 콘텐츠 관리 중 불편한 항목을 고르면 확인할 내용을 안내합니다.', icon: ClipboardList, theme: 'audit' },
+  { title: '동부산CC UX/UI 제안', description: '골프장 방문 경험을 중심으로 구성한 비공식 웹사이트 리뉴얼 제안입니다.', detail: '방문 전에는 코스와 이용 정보를, 이동 중에는 오시는 길을 빠르게 찾을 수 있도록 메뉴를 구성하는 제안입니다.', icon: Globe, theme: 'concept' },
 ]
 
 const steps = [
@@ -53,8 +53,8 @@ export default async function Home() {
       <Tools kind="health"/>
       <section className="wrap section" id="portfolio">
         <p className="label">포트폴리오</p><h2>프로젝트로 보는 해결 과정</h2>
-        <div className="cards projects">{projects.map(({ icon: Icon, title, description, href, theme }) => <article key={title}>
-          <a href={href} className="project"><div className={`projectArt ${theme}`}><Icon size={42} strokeWidth={1.35}/></div><div className="projectText"><h3>{title}</h3><p>{description}</p><span>프로젝트 보기 <ArrowUpRight size={16}/></span></div></a>
+        <div className="cards projects">{projects.map(({ icon: Icon, title, description, detail, theme }) => <article key={title}>
+          <div className="project"><div className={`projectArt ${theme}`}><Icon size={42} strokeWidth={1.35}/></div><div className="projectText"><h3>{title}</h3><p>{description}</p><details><summary>기획 내용 보기</summary><p>{detail}</p>{theme === 'audit' && <a href="#health">간편검진 해보기 ↑</a>}</details></div></div>
         </article>)}</div>
       </section>
       <section className="education" id="education"><div className="wrap section educationGrid"><div><p className="label">AI 제작교육</p><h2>내 사업의 홈페이지를<br/>직접 완성합니다</h2><p>실무자와 자영업자가 자신의 사업을 주제로 AI를 활용해 홈페이지와 홍보영상을 만드는 실습 과정입니다.</p><a className="button primary" href={`mailto:${contactEmail}?subject=${encodeURIComponent('AI 교육 문의')}`}>교육 문의 <ArrowUpRight size={16}/></a></div>
@@ -75,4 +75,3 @@ export default async function Home() {
     <footer><div className="wrap footer"><div><a className="brand" href="#top"><span>CW</span>커사맨웍스</a><p>중소기업의 홈페이지와 반복 업무를 개선하는 웹 제작 파트너</p></div><div className="footerLinks"><a href={`mailto:${contactEmail}?subject=${encodeURIComponent('일반·교육 문의')}`}>일반·교육 문의</a><a href={`mailto:${contactEmail}?subject=${encodeURIComponent('유지보수 문의')}`}>유지보수 문의</a><a href="/privacy">개인정보처리방침</a></div></div></footer>
   </>
 }
-
