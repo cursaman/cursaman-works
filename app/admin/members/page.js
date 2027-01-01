@@ -1,3 +1,4 @@
+import Brand from '../../brand'
 import Link from 'next/link'
 import { db } from '../../../lib/db'
 import styles from '../members.module.css'
@@ -17,7 +18,7 @@ export default async function Members({ searchParams }) {
   const href = nextPage => `/admin/members?${new URLSearchParams({ ...(q ? { q } : {}), ...(status !== 'all' ? { status } : {}), page: String(nextPage) })}`
 
   return <main className={styles.page}>
-    <header className={styles.header}><div><Link className={styles.brand} href="/">CW 커사맨웍스</Link><p className={styles.eyebrow}>관리자</p><h1>회원관리</h1><p>가입한 회원의 아이디와 연락처를 확인합니다.</p></div><Link className={styles.back} href="/admin">대시보드</Link></header>
+    <header className={styles.header}><div><Link className={styles.brand + ' cwDark'} href="/"><Brand/></Link><p className={styles.eyebrow}>관리자</p><h1>회원관리</h1><p>가입한 회원의 아이디와 연락처를 확인합니다.</p></div><Link className={styles.back} href="/admin">대시보드</Link></header>
     <nav className={styles.tabs} aria-label="회원 등급"><Link aria-current={status === 'all' ? 'page' : undefined} href="/admin/members">전체 회원</Link><Link aria-current={status === 'full' ? 'page' : undefined} href="/admin/members?status=full">정회원</Link><Link aria-current={status === 'associate' ? 'page' : undefined} href="/admin/members?status=associate">준회원</Link></nav>
     <form action="/admin/members" className={styles.search}><label htmlFor="member-search">회원 검색</label><div><input id="member-search" name="q" defaultValue={q} placeholder="아이디 또는 전화번호" maxLength={40} />{status !== 'all' && <input type="hidden" name="status" value={status} />}<button type="submit">검색</button></div></form>
     <section className={styles.card} aria-label="회원 목록"><div className={styles.cardHeader}><h2>회원 목록</h2><span>{q ? `“${q}” 검색 결과` : `${page}페이지`}</span></div>
@@ -26,4 +27,3 @@ export default async function Members({ searchParams }) {
     <nav className={styles.pagination} aria-label="회원 목록 페이지">{page > 1 && <Link href={href(page - 1)}>이전</Link>}<span>{page}페이지</span>{hasNext && <Link href={href(page + 1)}>다음</Link>}</nav>
   </main>
 }
-

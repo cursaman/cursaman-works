@@ -1,3 +1,4 @@
+import Brand from './brand'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { services, projects, steps } from './partnership'
 import Growth from './growth'
@@ -66,6 +67,6 @@ export default async function Home() {
       <section className="wrap section process"><p className="label">진행 방식</p><h2>제안부터 공개까지</h2><ol className="steps">{steps.map(([title, description]) => <li key={title}><h3>{title}</h3><p>{description}</p></li>)}</ol></section>
       <Tools kind="contact" email={contactEmail}/>
     </main>
-    <footer><div className="wrap footer"><div><a className="brand" href="#top"><span>CW</span>커사맨웍스</a><p>웹과 AI 콘텐츠를 만드는 커사맨웍스</p></div><div className="footerLinks"><a href="tel:01028697095">010-2869-7095</a><a href={`mailto:${contactEmail}?subject=${encodeURIComponent('일반·교육 문의')}`}>일반·교육 문의</a><a href={`mailto:${contactEmail}?subject=${encodeURIComponent('유지보수 문의')}`}>유지보수 문의</a><a href="/privacy">개인정보처리방침</a><a href="#top">맨 위로 ↑</a></div></div></footer>
+    <footer><div className="wrap footer"><div><a className="brand" href="#top"><Brand/></a><p>웹 제작 · AI 콘텐츠 · 파트너십</p></div><div className="footerLinks"><a href="tel:01028697095">010-2869-7095</a><a href={`mailto:${contactEmail}?subject=${encodeURIComponent('일반·교육 문의')}`}>일반·교육 문의</a><a href={`mailto:${contactEmail}?subject=${encodeURIComponent('유지보수 문의')}`}>유지보수 문의</a><a href="/privacy">개인정보처리방침</a><a href="#top">맨 위로 ↑</a></div></div></footer>
   </>
 }
