@@ -1,5 +1,7 @@
 'use client'
 
+import Brand from './brand'
+
 import { useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
@@ -22,7 +24,7 @@ export default function Navigation({ signedIn }) {
     <div className="wrap nav" onClick={event => {
       if (event.target.closest('a')) setOpen(false)
     }}>
-      <a className="brand" href="#top"><span aria-hidden="true">CW</span>커사맨웍스</a>
+      <a className="brand" href="#top"><Brand/></a>
       <div className="navActions">
         <a className="accountLink" href={signedIn ? '/account' : '/login'}>{signedIn ? '내 계정' : '로그인'}</a>
         <a className="button primary" href="#contact">제안하기 <ArrowUpRight size={16}/></a>

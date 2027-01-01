@@ -45,7 +45,7 @@ export default function Hero() {
   return <section className="studio">
     <div className="wrap stage">
       <div className="pitch">
-        <p className="kicker">CURSAMAN WORKS</p>
+        <p className="kicker">cursamanworks</p>
         <h1>브랜드를 알리는<br/><em>웹과 AI 콘텐츠</em></h1>
         <p>제품의 쓰임을 보여주는 웹페이지와 영상부터 <br/>직접 써보는 실습 교육까지 함께 만듭니다.</p>
         <div className="actions">

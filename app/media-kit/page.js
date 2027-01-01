@@ -1,18 +1,19 @@
+import Brand from '../brand'
 import Image from 'next/image'
 import { services, projects, steps } from '../partnership'
 import PrintButton from './print-button'
 
 export const metadata = {
-  title: '파트너십 미디어킷 | 커사맨웍스',
+  title: '파트너십 미디어킷 | cursamanworks',
   description: '광고·협찬·공동 프로젝트 제안을 위한 제작 범위와 진행 방식, 대표 사례를 살펴보세요.',
 }
 
 export default function Kit() {
   const email = process.env.CONTACT_EMAIL || 'oo8317@naver.com'
   return <main className="kit">
-    <header><a className="brand" href="/"><span>CW</span>커사맨웍스</a><PrintButton/></header>
+    <header><a className="brand" href="/"><Brand/></a><PrintButton/></header>
     <section className="kitIntro">
-      <p>CURSAMAN WORKS　/　MEDIA KIT</p>
+      <p>cursamanworks　/　MEDIA KIT</p>
       <h1>광고·협찬·공동 프로젝트</h1>
       <p>웹페이지와 제품 활용 영상, AI 실습 교육으로 고객이 직접 제품을 이해하고 활용하도록 돕습니다.</p>
     </section>

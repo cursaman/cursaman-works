@@ -1,5 +1,7 @@
 'use client'
 
+import Brand from './brand'
+
 import { useState } from 'react'
 import styles from './auth.module.css'
 
@@ -35,7 +37,7 @@ export default function AuthForm({ mode }) {
 
   return <main className={styles.page}>
     <div className={styles.card}>
-      <a className={styles.brand} href="/">CW <span>커사맨웍스</span></a>
+      <a className={styles.brand} href="/"><Brand/></a>
       <p className={styles.eyebrow}>{signup ? '회원가입' : '로그인'}</p>
       <h1>{signup ? '계정을 만들어 주세요' : '다시 만나서 반갑습니다'}</h1>
       <p className={styles.intro}>{signup ? '아이디와 비밀번호로 간편하게 가입할 수 있습니다.' : '가입한 아이디와 비밀번호를 입력해 주세요.'}</p>
@@ -52,4 +54,3 @@ export default function AuthForm({ mode }) {
     </div>
   </main>
 }
-

@@ -80,7 +80,7 @@ export default function Tools({ kind, email }) {
         <label>제안 내용<textarea name="details" required maxLength={2000} rows={3} placeholder="제품명, 캠페인 목표, 일정, 예산 등을 적어 주세요."/></label>
         <button className="button primary">이메일 초안 만들기</button>
       </form>
-      {draft && <div className="result"><textarea aria-label="작성된 제안 내용" readOnly value={draft} rows={4}/><button className="button" type="button" onClick={copy}>내용 복사</button>{email && <a className="button" href={`mailto:${email}?subject=${encodeURIComponent('커사맨웍스 파트너십 문의')}&body=${encodeURIComponent(draft)}`}>이메일 열기</a>}<p role="status">{status}</p></div>}
+      {draft && <div className="result"><textarea aria-label="작성된 제안 내용" readOnly value={draft} rows={4}/><button className="button" type="button" onClick={copy}>내용 복사</button>{email && <a className="button" href={`mailto:${email}?subject=${encodeURIComponent('cursamanworks 파트너십 문의')}&body=${encodeURIComponent(draft)}`}>이메일 열기</a>}<p role="status">{status}</p></div>}
     </div>
   </div></section>
 }
