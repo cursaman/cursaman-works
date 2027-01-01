@@ -16,7 +16,7 @@ export default function Breakdown({ first, second, members = false }) {
       Chart.register(DoughnutController, ArcElement)
       chart = new Chart(ref.current, {
         type: 'doughnut',
-        data: { datasets: [{ data: [first, second], backgroundColor: ['#08766d', '#b7c9ed'], borderWidth: 0 }] },
+        data: { datasets: [{ data: [first, second], backgroundColor: ['#214ce3', '#c6d2f7'], borderWidth: 0 }] },
         options: { cutout: '78%', animation: false, events: [], responsive: true, maintainAspectRatio: false },
       })
       setLoaded(true)
