@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 import Breakdown from './breakdown'
 
@@ -12,10 +12,28 @@ const checks = [
   ['콘텐츠를 직접 업데이트하기 어렵습니다.', '자주 바꾸는 페이지와 담당자 권한부터 확인하세요.'],
 ]
 
+export function ProposalLink({ type, children }) {
+  return <a href="#contact" onClick={() => {
+    window.dispatchEvent(new CustomEvent('proposal-type', { detail: type }))
+  }}>{children}</a>
+}
+
 export default function Tools({ kind, email }) {
   const [report, setReport] = useState(null)
   const [draft, setDraft] = useState('')
   const [status, setStatus] = useState('')
+
+  const [category, setCategory] = useState('광고')
+
+  useEffect(() => {
+    if (kind !== 'contact') return
+    const selectType = event => {
+      setCategory(event.detail)
+      setDraft('')
+    }
+    window.addEventListener('proposal-type', selectType)
+    return () => window.removeEventListener('proposal-type', selectType)
+  }, [kind])
 
   function assess(event) {
     event.preventDefault()
@@ -26,21 +44,21 @@ export default function Tools({ kind, email }) {
   function prepare(event) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
-    setDraft(`상담 유형: ${form.get('type')}\n\n${form.get('details')}`)
+    setDraft(`제안 유형: ${form.get('type')}\n회사명: ${form.get('company')}\n\n${form.get('details')}`)
     setStatus('')
   }
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(draft)
-      setStatus('상담 내용을 복사했습니다.')
+      setStatus('제안 내용을 복사했습니다.')
     } catch {
       setStatus('아래 내용을 선택해 복사해 주세요.')
     }
   }
 
-  if (kind === 'health') return <section className="diagnosis" id="health"><div className="wrap section tools">
-    <div><p className="label">홈페이지 진단</p><h2>홈페이지에서<br/>어디가 불편하세요?</h2><p>다섯 가지 항목 중 해당하는 문제를 선택하세요. 선택한 항목별로 먼저 확인할 부분을 알려드립니다.</p><a className="button" href="#contact">상세진단 문의</a></div>
+  if (kind === 'health') return <section className="diagnosis"><div className="wrap section tools">
+    <div><p className="label">홈페이지 진단</p><h2>홈페이지, 어디부터<br/>고치면 좋을까요?</h2><p>다섯 가지 항목 중 해당하는 문제를 선택하세요. 선택한 항목별로 먼저 확인할 부분을 알려드립니다.</p><a className="button" href="#contact">상세진단 문의</a></div>
     <div className="toolCard">
       <p className="label">홈페이지 건강검진</p><h2>무료 간편검진</h2>
       <p>여러 항목을 함께 선택할 수 있습니다.</p>
@@ -52,16 +70,17 @@ export default function Tools({ kind, email }) {
     </div>
   </div></section>
   return <section className="contact" id="contact"><div className="wrap section tools">
-    <div><p className="label">프로젝트 문의</p><h2>어디부터 개선할지<br/>함께 정해보세요</h2><p>현재 홈페이지나 반복 업무에서 불편한 점을 알려주세요.</p><a className="directMail" href={`mailto:${email}`}>{email}</a></div>
+    <div><p className="label">파트너십 문의</p><h2>함께 만들 프로젝트를<br/>소개해 주세요</h2><p>브랜드와 제품, 목표 고객, 희망 일정과 예산을 알려주시면 협업 범위를 검토하겠습니다.</p><a className="directMail" href={`mailto:${email}`}>{email}</a></div>
     <div className="toolCard">
-      <p className="label">상담</p><h2>상담 내용 준비하기</h2>
-      <p>{email ? '상담 내용을 작성한 뒤 이메일 앱에서 전송해 주세요.' : '작성한 내용을 복사할 수 있습니다. 상담 접수 채널은 준비 중입니다.'}</p>
+      <p className="label">상담</p><h2>제안 메일 작성</h2>
+      <p>{email ? '제안 내용을 작성한 뒤 이메일 앱에서 전송해 주세요.' : '작성한 내용을 복사할 수 있습니다. 상담 접수 채널은 준비 중입니다.'}</p>
       <form onSubmit={prepare} onChange={() => setDraft('')}>
-        <label>상담 유형<select name="type"><option>홈페이지 진단</option><option>제작·개선·운영</option><option>AI 실무교육</option></select></label>
-        <label>상담 내용<textarea name="details" required maxLength={2000} rows={3} placeholder="현재 겪고 있는 문제나 원하는 결과를 적어 주세요."/></label>
+        <label>회사명<input name="company" required maxLength={80} placeholder="회사 또는 브랜드명"/></label>
+        <label>제안 유형<select name="type" value={category} onChange={e => setCategory(e.target.value)}><option>광고</option><option>협찬</option><option>협업</option><option>홈페이지 진단</option><option>제작·개선·운영</option><option>AI 실무교육</option></select></label>
+        <label>제안 내용<textarea name="details" required maxLength={2000} rows={3} placeholder="제품명, 캠페인 목표, 일정, 예산 등을 적어 주세요."/></label>
         <button className="button primary">이메일 초안 만들기</button>
       </form>
-      {draft && <div className="result"><textarea aria-label="작성된 상담 내용" readOnly value={draft} rows={4}/><button className="button" type="button" onClick={copy}>내용 복사</button>{email && <a className="button" href={`mailto:${email}?subject=${encodeURIComponent('커사맨웍스 상담 문의')}&body=${encodeURIComponent(draft)}`}>이메일 열기</a>}<p role="status">{status}</p></div>}
+      {draft && <div className="result"><textarea aria-label="작성된 제안 내용" readOnly value={draft} rows={4}/><button className="button" type="button" onClick={copy}>내용 복사</button>{email && <a className="button" href={`mailto:${email}?subject=${encodeURIComponent('커사맨웍스 파트너십 문의')}&body=${encodeURIComponent(draft)}`}>이메일 열기</a>}<p role="status">{status}</p></div>}
     </div>
   </div></section>
 }

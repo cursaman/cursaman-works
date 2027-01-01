@@ -1,37 +1,48 @@
-import { WebGLRenderer, Scene, PerspectiveCamera, TorusKnotGeometry,
-  BufferGeometry, Float32BufferAttribute, LineSegments, LineBasicMaterial, Color } from 'three'
+import { WebGLRenderer, Scene, PerspectiveCamera, TorusKnotGeometry, Mesh, ShaderMaterial } from 'three'
 
 export function mount(canvas, ready) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true })
   if (!gl) return null
   const renderer = new WebGLRenderer({ canvas, context: gl, alpha: true })
   const camera = new PerspectiveCamera(36, 1, 0.1, 40)
-  camera.position.z = 6.45
+  camera.position.z = 6.55
   const scene = new Scene()
-  // Trace the cross sections of a trefoil tube in one draw call.
-  const rings = 230, sides = 64
-  const tube = new TorusKnotGeometry(1, 0.345, rings, sides, 2, 3)
-  const points = tube.attributes.position
-  const positions = [], colors = []
-  const blue = new Color('#466eff'), mint = new Color('#61ffda'), ice = new Color('#ecffff')
-  const color = new Color()
-  for (let i = 0; i < rings; i++) {
-    for (let j = 0; j < sides; j++) {
-      for (const k of [j, j + 1]) {
-        const n = i * (sides + 1) + k
-        positions.push(points.getX(n), points.getY(n), points.getZ(n))
-        color.copy(blue).lerp(mint, 0.5 + 0.5 * Math.sin(i * Math.PI * 4 / rings))
-          .lerp(ice, Math.max(0, points.getZ(n)) ** 3)
-        colors.push(color.r, color.g, color.b)
-      }
-    }
-  }
-  tube.dispose()
-  const geometry = new BufferGeometry()
-  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
-  geometry.setAttribute('color', new Float32BufferAttribute(colors, 3))
-  const material = new LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.78 })
-  const shape = new LineSegments(geometry, material)
+  const geometry = new TorusKnotGeometry(1, 0.405, 320, 48, 2, 3)
+  // Studio highlights in view space, with fine grooves running around the tube.
+  const material = new ShaderMaterial({
+    vertexShader: `
+      varying vec3 normalV;
+      varying vec3 toEye;
+      varying vec2 coord;
+      void main() {
+        vec4 view = modelViewMatrix * vec4(position, 1.);
+        normalV = normalMatrix * normal;
+        toEye = -view.xyz;
+        coord = uv;
+        gl_Position = projectionMatrix * view;
+      }`,
+    fragmentShader: `
+      varying vec3 normalV;
+      varying vec3 toEye;
+      varying vec2 coord;
+      void main() {
+        vec3 n = normalize(normalV);
+        vec3 eye = normalize(toEye);
+        float edge = pow(1. - clamp(dot(eye,n),0.,1.), 2.);
+        float light = dot(n,normalize(vec3(-.6,.8,.45))) * .5 + .5;
+        float rib = coord.x * 148.;
+        float detail = (1. - smoothstep(.20,.62,fwidth(rib)));
+        float groove = .5 + .5*cos(6.2831853*rib);
+        vec3 c = mix(vec3(.025,.045,.29),vec3(.16,.33,1.),smoothstep(.12,.83,light));
+        c = mix(c,vec3(.50,.85,1.),smoothstep(.74,1.,light));
+        c += vec3(.35,.54,.98)*edge;
+        c += .40 * pow(max(0.,dot(reflect(-eye,n),normalize(vec3(-.75,.65,-.2)))),12.);
+        c *= 1. - .36 * pow(groove,3.) * detail;
+        c += .14 * pow(1.-groove,4.) * detail;
+        gl_FragColor = vec4(c,1.);
+      }`,
+  })
+  const shape = new Mesh(geometry, material)
   scene.add(shape)
   let frame = 0, last = 0, elapsed = 0, visible = false, playing = false
   function draw(now) {
@@ -42,7 +53,7 @@ export function mount(canvas, ready) {
       frame = requestAnimationFrame(draw)
     }
     last = now
-    shape.rotation.set(0.22 * Math.sin(elapsed * 0.45), 0.28 * Math.cos(elapsed * 0.3), 0.36 + elapsed * 0.105)
+    shape.rotation.set(0.22 * Math.sin(elapsed * 0.45), 0.28 * Math.cos(elapsed * 0.3), 0.48 + elapsed * 0.095)
     renderer.render(scene, camera)
   }
   function refresh() {
